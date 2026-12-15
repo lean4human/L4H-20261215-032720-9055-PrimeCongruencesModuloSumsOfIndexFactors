@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 时蕴涵前提为假。m=1、2 属于无上界范围，m=3 起进入有界范围。",
+      "clause": "positive-m",
+      "conclusion": "所有正整数 m 都须满足两种符号各自的存在断言，在 m≥3 时见证还须有界。这个范围在原文和目标中均无最大值。",
+      "definitions": "ℕ 中满足 0<m 的元素与原文 ℤ⁺ 中的正整数逐一对应，嵌入 ℤ 后保持数值及后续算式。",
+      "dependencies": "使用自然数的严格序及正自然数与正整数的对应。该对应无需额外数论假设。",
+      "hypotheses": "对外层参数 m 的有效范围只要求 0<m。m>2 是关于见证上界的条件，位于存在量词内。",
+      "nonvacuity": "m=1 确实进入断言。取 ε=1、n=3，有 p₃=5≡1（模 4）。取 ε=−1、n=5，有 p₅=11≡−1（模 6）。",
+      "quantifiers": "对每个 m : ℕ 先检验 0<m，再要求每个允许的整数符号 ε 都有一个正整数见证 n。这个全称量词在符号和见证量词之外。",
+      "scope_and_credit": "README 第 5 行和 Target 第 4 行落实孙智伟于 2014 年 9 月 29 日提出的猜想 4.2 中的 “Let m ∈ ℤ⁺”。m=1 的两个例子在本审核中按前五个素数直接核算。 https://arxiv.org/pdf/1309.1679v9#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在合法候选 m=n=1 时，模数 2 的两个符号属于同一剩余类，但 p₁=2 的余数为 0。m+n≥3 时，模数无法整除两符号之差 2，两个剩余类不同。",
+      "clause": "signed-residue",
+      "conclusion": "对每个 m 两个符号均须有见证。若 m>2，两个存在断言各自带同一个数值上界 m(m−1)/2。",
+      "definitions": "两个等式的析取恰等价于 ε∈{±1}。ε 的类型为 ℤ，因此 −1 表示标准的负整数。",
+      "dependencies": "使用整数等式、析取和蕴涵确定符号域。由见证量词位于符号量词内得到逐符号选取的语义。",
+      "hypotheses": "0<m 与 ε=1 或 ε=−1 触发后续存在要求。其余整数 ε 使对应的蕴涵前提为假。",
+      "nonvacuity": "在 m=2 时，ε=1 可取 n=4，因为 p₈=19≡1（模 6）。ε=−1 可取 n=2，因为 p₄=7≡−1（模 4）。",
+      "quantifiers": "每个正 m 固定后，内层全称量词依次覆盖整数 ε=1 和 ε=−1。每个 ε 的存在断言各自选择 n。",
+      "scope_and_credit": "README 第 5 行和 Target 第 5 行保留孙智伟猜想 4.2 给出的两个符号。正号见证由孙智伟在评注 4.2 给出，负号见证为本审核的直接核算。 https://arxiv.org/pdf/1309.1679v9#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 被正性合取排除。n=1 是合法的最小候选，即使 m>2 也可以选取，只要它实现指定符号。",
+      "clause": "positive-witness",
+      "conclusion": "目标呈现逐参数对 (m,ε) 的存在性。给定任一原文见证即可取同值自然数，反向也由同值正整数提供原文的见证。",
+      "definitions": "自然数 n 满足 0<n 时与原文的正整数 n 一一对应。把 0<n 放在存在量词下的合取首项，等价于在正整数域上取见证。",
+      "dependencies": "使用自然数严格序和存在量词下的合取。m、n 的正性还确保乘积下标和模数取合法值。",
+      "hypotheses": "外层给定 m>0、ε∈{−1,1}。候选 n 必须为正，后续两项以该 n 计算下标和模数，并在 m>2 时检验上界。",
+      "nonvacuity": "例如 m=3、ε=1、n=1 给出 p₃=5≡1（模 4），并且 1≤3，正性、同余和上界确能同时满足。",
+      "quantifiers": "对每个正 m 和每个允许的 ε，正性、同余及条件上界都约束同一个存在量词所绑定的 n。",
+      "scope_and_credit": "README 第 5、7 行和 Target 第 6–8 行落实孙智伟猜想 4.2 的 “there is a positive integer n” 及随后的加强要求。m=3 的见证由本审核直接核算。 https://arxiv.org/pdf/1309.1679v9#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 对应下标 mn−1=0，Mathlib 的 Nat.nth_prime_zero_eq_two 给出 2，即 p₁。m=2、n=4 对应下标 7，得到 p₈=19。",
+      "clause": "prime-index",
+      "conclusion": "每个候选 n 上送入同余判断的数恰是第 mn 个素数。用 Int.ofNat 转为整数保持其值。",
+      "definitions": "p_k 是按递增次序从 1 开始计的第 k 个素数。Nat.nth Nat.Prime 是从 0 开始的递增素数枚举，因此 p_{mn}=Nat.nth Nat.Prime (m*n−1)。",
+      "dependencies": "使用 Mathlib 的 Nat.Prime、Nat.nth、无限集上的递增枚举、Nat.nth_prime_zero_eq_two、素数无限性及自然数乘减。",
+      "hypotheses": "m,n≥1 保证 mn≥1，故该自然数减一等于通常整数减一。素数集合无限，Nat.nth 的有限集合越界默认值在这里不会出现。",
+      "nonvacuity": "m=2、n=4 时的素数 19 进入模 6 的检验并满足 ε=1。该例同时校准零基下标与纸面下标。",
+      "quantifiers": "每个正 m 与候选正 n 确定一个下标 k=mn。README 第 15 行的下标定义适用于每个正 k，等价公式使用同一个乘积下标。",
+      "scope_and_credit": "README 第 15 行和 Target 第 7 行对应孙智伟第 3 页记号 “where pₖ denotes the k-th prime”，再应用于第 15 页的 p_{mn}。p₈=19 也出现在孙智伟的评注 4.2。 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小合法模数为 2，在 m=n=1 时取得。模数 0 和 1 均不在范围中，负号的整数余数在全部合法模数下有定义。",
+      "clause": "integer-congruence",
+      "conclusion": "目标检查的恰是 p_{mn}≡ε（模 m+n）。当 ε=−1 时，余数条件是 p_{mn}%d=d−1，等价于 d 整除 p_{mn}+1。ε=1 时等价于 d 整除 p_{mn}−1。",
+      "definitions": "令 d=m+n，P=p_{mn}。Int.ModEq d P ε 定义为 P%d=ε%d。对 d>0，这等价于 d 整除 P−ε，也就是原文的整数同余。",
+      "dependencies": "使用 Mathlib 的 Int.ModEq、整数欧几里得余数、Int.ofNat 和同余的整除判据。素数用自然数枚举后再嵌入 ℤ。",
+      "hypotheses": "m,n≥1 给 d≥2。Int.ofNat 保持 m+n 与素数的值。ε 本来就在 ℤ 中。",
+      "nonvacuity": "评注的 m=2、n=4 给 6∣(19−1)。另取 m=3、n=3、ε=−1，得到 6∣(23+1)，且 n 恰达上界。",
+      "quantifiers": "每个正 m 与允许的 ε 所选取的同一个正 n，必须满足一条同余。该 n 同时决定左侧素数和模数。",
+      "scope_and_credit": "README 第 6 行和 Target 第 7 行对应孙智伟猜想 4.2 的展示公式。正号算例取自孙智伟评注 4.2，m=3 的负号算例由本审核直接核算。 https://arxiv.org/pdf/1309.1679v9#page=15",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=2 时评注给的 n=4 超过 m(m−1)/2=1，依然符合原文。m=3 的上界首次生效且为 3，≤ 允许取等号。",
+      "clause": "conditional-witness-bound",
+      "conclusion": "m≥3 时目标要求 n∈[1,m(m−1)/2] 并满足同余。m=1、2 时条件蕴涵自动为真，仍要求一个正同余见证。这与原文的 “moreover” 逐情形等价。",
+      "definitions": "2<m 等价于 m>2。此时 m≥3，m−1 是普通减一。相邻整数 m 与 m−1 中恰有一个偶数，故自然数除以 2 给出纸面上的精确商。",
+      "dependencies": "使用自然数严格序、非严格序、乘减和除以 2，配合相邻整数奇偶性。蕴涵在存在量词内的作用域保证同一个 n。",
+      "hypotheses": "只要 m,n>0 且 ε 是两种指定符号之一，见证就须满足同余。仅 m≥3 还要求该见证满足数值上界。",
+      "nonvacuity": "每个 m≥3 的候选区间至少包含 1。m=3、ε=−1 时 n=3 确为区间端点的有效见证，因为 p₉=23≡−1（模 6）。",
+      "quantifiers": "对每一对合法的 (m,ε)，在已经绑定 n 的存在断言内合取 (m>2 → n≤m(m−1)/2)。两个符号的 n 可各自选取。",
+      "scope_and_credit": "README 第 7 行和 Target 第 8 行保留孙智伟于猜想 4.2 末尾提出的界及 m>2 的门槛。m=2 的算例由孙智伟在评注 4.2 给出，达到 m=3 上界的例子由本审核核算。 https://arxiv.org/pdf/1309.1679v9#page=15",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bac2560d2c066cb0fb13d8386166f6afb30880fe9d0d76a8d2911a466b37deb7",
+  "repository": "lean4human/L4H-20261215-032720-9055-PrimeCongruencesModuloSumsOfIndexFactors",
+  "reviewer_operation": "site-review-usszxTuMAiTUVQbL31Ro8IHBzxkW3TpenckeyNIFr9g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接从固定 paper.pdf 提取第 1、3、12、15、18 页。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录 identity.json 一致。卷首印有作者 Zhi-Wei Sun、题名 Some New Problems in Additive Combinatorics、arXiv:1309.1679v9 日期 2020 年 3 月 2 日和期刊出处 Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155。第 3 页定义 p_k，第 15 页第 4 节给出标注 2014-09-29 的 Conjecture 4.2。编号、日期及完整命题与 source-item.json 相符。第 15 页的 4.1(ii) 另有 m>1 的门槛和素数之和，4.3 使用素数计数函数 π。固定原文所在目录的 proved 档案指向同一论文第 12 页的猜想 3.9，其对象为规定首尾的循环排列和相邻和互素条件。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=15\n\n冻结登记的 admin-current.json 与 registered-context.json 的 body 相同，永久题号 L4H-20261215-032720-9055-PrimeCongruencesModuloSumsOfIndexFactors，内部记录 6b20b398de896e54160f9055，登记及发布修订均为 1。coordinates.json 和 review-context.json 相同，与 review-entry.original.json 的相应字段一致，来源审核状态为 awaiting_review。README 第 1、5–7、11、15 行对应英文题名、题面、出处和假设，这四项与实际登记逐字相同。中英文登记均对正 m 和两个指定整数符号分别量化，取正 n，显示同一 p_{mn} 同余公式，并在 m>2 时保留对该 n 的同一非严格上界。两种语言均给出递增素数及 p₁=2。Lean 登记字符串解码所得 UTF-8 字节与 Target.lean 完全相同，含末尾换行。重算 SHA-256 为 bfe941c5ec41ff3895a3bec82309d7f67022d0f618631af59f9622414cf63fbc，与冻结坐标一致。\n\n从原文到 Lean，给定任意 m : ℕ 且 m>0 和任意允许的 ε : ℤ，原文见证正整数 n 以同值自然数取入。因 mn≥1，Nat.nth Nat.Prime (m*n−1) 是 p_{mn}。整数嵌入保持素数值和 d=m+n，d≥2，故 Int.ModEq d p_{mn} ε 与 d∣(p_{mn}−ε) 等价。m≥3 时自然数的 m−1 是普通差，m(m−1) 偶，除以二给出精确上界。m=1、2 时上界蕴涵自动成立。因此同一 n 满足 Lean 的三个合取条件。反向从 Lean 的见证取同值正整数，逐项用上述恒等关系恢复原文同余，在 m>2 时恢复对这个 n 的上界。符号在见证之前全称量化，两个方向均允许分别选取见证。m=1、2 没有上界，m=3 允许取 n=3 达界。\n\n实际保存的主引文 role 为 original-conjecture，origin.proposers 是 Zhi-Wei Sun，origin.year 为 2014，origin.sourceYear 为 2020。主引文的中英定位都明确指向第 4 节第 15 页猜想 4.2，并补记第 3 页的素数记号。第二条引文只列 A248004，记录中 role 字段缺省，中英定位均注明是评注 4.2 和参考文献 [10] 所引数据。PDF 评注 4.2 指名这一条 OEIS 记录，参考文献 [10] 在第 18 页将它列在 Z.-W. Sun 的条目之中。由此可订正来源条目摘要所写的“两条 OEIS 记录”。targetRegistration.priorCredit 把提出猜想、p₈=19≡1（模 6）的正号例子和被引条目正确归给 Sun。登记的 open-question、conjecture、research-paper 和 number-theory 与固定来源相符，所给原文与评注只提供该例和相关数据。 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=15 https://arxiv.org/pdf/1309.1679v9#page=18\n\n所给 search-results.ndjson 中 sun-4.2-publication-request.json 的回执为 HTTP 200、候选为空且无后续游标，查重结论限于该次查询。本结论基于固定 PDF、登记和目标文本的静态核对。",
+  "source_digest": "cd0f78a7ce22bd5368380748c7abdd55b03a5d32c61b44c7cf736d9f3cefe811",
+  "target_id": "proposition"
+}
