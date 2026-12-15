@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032720-9055-PrimeCongruencesModuloSumsOfIndexFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bfe941c5ec41ff3895a3bec82309d7f67022d0f618631af59f9622414cf63fbc",
+      "source": {
+        "revision": "906e1120eb2a8aa02b8e052cd1a38afb64e40000",
+        "path": "README.md",
+        "sha256": "cd0f78a7ce22bd5368380748c7abdd55b03a5d32c61b44c7cf736d9f3cefe811",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, Conjecture 4.2 (dated 29 September 2014), printed and PDF p. 15. The prime index convention appears on p. 3.",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture and gave a positive-sign example in Remark 4.2, which also cites his OEIS entry A248004 for related data."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$ and each $\\varepsilon\\in\\{-1,1\\}$, there exists a positive integer $n$ such that\n$$p_{mn}\\equiv\\varepsilon\\pmod{m+n}.$$\nIf $m>2$, the same $n$ can be chosen to satisfy $n\\leq m(m-1)/2$.",
+          "title": "Sun’s Conjecture 4.2 on prime congruences modulo the sum of index factors",
+          "value": "The conjecture links the index of a prime to its residue modulo the sum of the two index factors, with an explicit witness bound for both signs."
+        },
+        "zh": {
+          "statement": "对任意正整数 $m$ 和每个 $\\varepsilon\\in\\{-1,1\\}$，都存在正整数 $n$ 使得\n$$p_{mn}\\equiv\\varepsilon\\pmod{m+n}.$$\n当 $m>2$ 时，可选取满足 $n\\leq m(m-1)/2$ 的同一个 $n$。",
+          "title": "孙智伟猜想 4.2：模素数下标因子之和的同余",
+          "value": "猜想把素数的下标与该素数模下标两因子之和的余数联系起来，并为两个符号分别给出见证上界。"
+        }
+      }
+    }
+  }
 }
