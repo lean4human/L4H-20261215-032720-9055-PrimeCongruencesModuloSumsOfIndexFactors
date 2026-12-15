@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $m$",
+      "id": "positive-m",
+      "lean_fragment": "∀ (m : ℕ), 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each $\\varepsilon\\in\\{-1,1\\}$",
+      "id": "signed-residue",
+      "lean_fragment": "∀ (ε : ℤ), (ε = 1 ∨ ε = -1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a positive integer $n$ such that",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, $p_k$ denotes the $k$-th prime in increasing order, with $p_1=2$.",
+      "id": "prime-index",
+      "lean_fragment": "Nat.nth Nat.Prime (m * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p_{mn}\\equiv\\varepsilon\\pmod{m+n}.$$",
+      "id": "integer-congruence",
+      "lean_fragment": "Int.ModEq (Int.ofNat (m + n)) (Int.ofNat (Nat.nth Nat.Prime (m * n - 1))) ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $m>2$, the same $n$ can be chosen to satisfy $n\\leq m(m-1)/2$.",
+      "id": "conditional-witness-bound",
+      "lean_fragment": "(2 < m → n ≤ m * (m - 1) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-906e1120eb2a8aa02b8e052cd1a38afb64e40000",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the congruence over the integers and translates Sun's prime numbering, which starts at one, to Mathlib's enumeration, which starts at zero. For each starting positive integer and each choice of one or negative one, it requires a positive integer that satisfies the congruence. When the starting integer exceeds two, that same witness must also meet the upper bound.",
+      "credit": "Zhi-Wei Sun posed Conjecture 4.2 on 29 September 2014. In Remark 4.2 he illustrates the positive case with the eighth prime, nineteen, which leaves a remainder of one when divided by six. He cites his OEIS entry A248004 for related data.",
+      "motivation": "For any positive integer and either choice of one or negative one, Sun asks whether a second positive integer can be found with the following property. The product of the two positive integers gives a position in the list of primes in increasing order. Their sum must divide the difference between the prime at that position and the chosen value. When the first positive integer is greater than two, the second must be at most half the product of the first and its predecessor.",
+      "statement": "For every positive integer $m$ and each $\\varepsilon\\in\\{-1,1\\}$, there exists a positive integer $n$ such that\n$$p_{mn}\\equiv\\varepsilon\\pmod{m+n}.$$\nIf $m>2$, the same $n$ can be chosen to satisfy $n\\leq m(m-1)/2$.",
+      "title": "Sun’s Conjecture 4.2 on prime congruences modulo the sum of index factors"
+    },
+    "zh": {
+      "contribution": "Lean 命题在整数中表述同余，并把孙智伟以一为起点的素数编号换算为 Mathlib 以零为起点的编号。对每个给定的正整数和正一、负一中的每个指定值，命题要求存在一个满足同余条件的正整数。给定的正整数大于二时，同一个见证还须满足上界。",
+      "credit": "孙智伟于 2014 年 9 月 29 日提出猜想 4.2。他在评注 4.2 中以第八个素数十九说明正号的情形，十九除以六余一。他还引用了自己在 OEIS 的条目 A248004 作为相关数据。",
+      "motivation": "孙智伟问，给定任意一个正整数，并从正一和负一中选定一个值，是否总能找到第二个正整数，使两个正整数之和整除相应素数与所选值之差。这个素数在按从小到大排列的素数序列中的位置，由两个正整数的乘积给出。第一个正整数大于二时，第二个正整数还须不超过第一个正整数与其前一个整数乘积的一半。",
+      "statement": "对任意正整数 $m$ 和每个 $\\varepsilon\\in\\{-1,1\\}$，都存在正整数 $n$ 使得\n$$p_{mn}\\equiv\\varepsilon\\pmod{m+n}.$$\n当 $m>2$ 时，可选取满足 $n\\leq m(m-1)/2$ 的同一个 $n$。",
+      "title": "孙智伟猜想 4.2：模素数下标因子之和的同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032720-9055-PrimeCongruencesModuloSumsOfIndexFactors",
+  "review_scope": {
+    "boundary_cases": "m=0 和 n=0 均在有效范围外。m=1、2 只有正性与同余要求。m=3 的上界为 3。m=n=1 时素数下标从 1 转为 0，模数为 2。",
+    "correspondence": {
+      "conclusion": "每对 (m,ε) 存在一个正整数 n 使 p_{mn}≡ε（模 m+n）。若 m>2，则同一见证 n 还满足 n≤m(m−1)/2。",
+      "correspondence": "README 第 5–7 行为实际登记的英文题面，第 15 行定义素数下标。实际登记的中文题面保留相同的量词、符号、下标、模数、门槛和上界。Target 第 4–8 行以带正性约束的 ℕ 编码 m、n，在 ℤ 中量化符号并检验同余，把条件上界放在同一个 n 的作用域内。",
+      "definitions": "p_k 是按递增顺序从 p₁=2 开始编号的第 k 个素数。p_{mn} 的下标是 m 与 n 的乘积，模数为二者之和。同余在整数中解释为模数整除两边之差。 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=15",
+      "hypotheses": "m 取任意正整数，ε 取整数集合 {−1,1} 中的任一元素。每个候选 n 都须为正，m>2 时还要对该候选检查上界。",
+      "reviewer": "site-review-usszxTuMAiTUVQbL31Ro8IHBzxkW3TpenckeyNIFr9g",
+      "scope": "登记覆盖孙智伟猜想 4.2 的全称范围及末尾的条件加强。评注 4.2 给出 m=2 的正号算例并引 A248004 作为相关数据。 https://arxiv.org/pdf/1309.1679v9#page=15 https://arxiv.org/pdf/1309.1679v9#page=18",
+      "source_statement": "孙智伟《Some New Problems in Additive Combinatorics》，arXiv:1309.1679v9，第 4 节，印刷及 PDF 第 15 页，Conjecture 4.2（2014-09-29）。原文按行内数学转写为 “Let $m\\in\\mathbb Z^+$ and $\\varepsilon\\in\\{\\pm1\\}$. Then, there is a positive integer $n$ such that $p_{mn}\\equiv\\varepsilon\\pmod{m+n}$; moreover, we may require $n\\le m(m-1)/2$ if $m>2$.” https://arxiv.org/pdf/1309.1679v9#page=15"
+    },
+    "dependencies": "目标导入 Mathlib，使用 Nat.nth、Nat.Prime、Int.ofNat、Int.ModEq 及自然数算术和整数余数。解释等价性用到素数无限性、素数的零基递增枚举以及相邻整数乘积为偶数。",
+    "domains": "m,n,k 是正整数，Lean 采用 ℕ 加严格正性条件。ε 是整数，准许 ±1。求下标和上界时用自然数运算，同余判断在嵌入 ℤ 后进行。",
+    "nonvacuity": "对 m=1、2、3，两符号的见证 n 依次可取 (3,5)、(4,2)、(1,3)，各对按 +1、−1 的顺序排列。m=3 的两个见证都满足上界。m=2 的正号见证来自孙智伟的评注 4.2。 https://arxiv.org/pdf/1309.1679v9#page=15",
+    "preparer": "site-publication-906e1120eb2a8aa02b8e052cd1a38afb64e40000",
+    "reviewer": "site-review-usszxTuMAiTUVQbL31Ro8IHBzxkW3TpenckeyNIFr9g",
+    "source_sha256": "cd0f78a7ce22bd5368380748c7abdd55b03a5d32c61b44c7cf736d9f3cefe811",
+    "target_digest": "bfe941c5ec41ff3895a3bec82309d7f67022d0f618631af59f9622414cf63fbc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section 4, Conjecture 4.2 (dated 29 September 2014), printed and PDF p. 15. The prime index convention appears on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture and gave a positive-sign example in Remark 4.2, which also cites his OEIS entry A248004 for related data.",
+    "revision": "906e1120eb2a8aa02b8e052cd1a38afb64e40000",
+    "sha256": "cd0f78a7ce22bd5368380748c7abdd55b03a5d32c61b44c7cf736d9f3cefe811"
+  },
+  "source_digest": "cd0f78a7ce22bd5368380748c7abdd55b03a5d32c61b44c7cf736d9f3cefe811",
+  "sources": {
+    "README.md": {
+      "sha256": "cd0f78a7ce22bd5368380748c7abdd55b03a5d32c61b44c7cf736d9f3cefe811"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 0 < m →\n    ∀ (ε : ℤ), (ε = 1 ∨ ε = -1) →\n      ∃ n : ℕ, 0 < n ∧\n        Int.ModEq (Int.ofNat (m + n)) (Int.ofNat (Nat.nth Nat.Prime (m * n - 1))) ε ∧\n        (2 < m → n ≤ m * (m - 1) / 2)\n",
+    "state": "preparing",
+    "target_digest": "bfe941c5ec41ff3895a3bec82309d7f67022d0f618631af59f9622414cf63fbc"
+  },
+  "target_id": "proposition"
+}
